@@ -22,6 +22,7 @@ import router from './router'
 // 引入全局样式
 import './assets/styles/variables.css'
 import './assets/styles/common.css'
+import './assets/styles/storefront-polish.css'
 
 use([
   CanvasRenderer,

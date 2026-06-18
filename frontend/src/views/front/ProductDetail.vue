@@ -227,6 +227,7 @@ import { useCartStore } from '../../store/modules/cart'
 import { useUserStore } from '../../store/modules/user'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { formatDate } from '../../utils'
+import { buildAiProductImage, getProductGallery } from '../../utils/productImage'
 import { 
   ShoppingCart, Star, CircleCheck
 } from '@element-plus/icons-vue'
@@ -234,7 +235,7 @@ import {
 const route = useRoute()
 const router = useRouter()
 
-const defaultProductImage = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=product%20placeholder%20image&image_size=square'
+const defaultProductImage = buildAiProductImage('premium ecommerce product')
 const cartStore = useCartStore()
 const userStore = useUserStore()
 
@@ -269,21 +270,7 @@ const ratingTags = ref([
 
 const productImages = computed(() => {
   if (!product.value) return []
-  const images = []
-  if (product.value.mainImage) {
-    images.push(product.value.mainImage)
-  }
-  if (product.value.subImages && typeof product.value.subImages === 'string') {
-    const subs = product.value.subImages.split(',').filter(s => s.trim())
-    images.push(...subs)
-  } else if (Array.isArray(product.value.subImages)) {
-    images.push(...product.value.subImages)
-  }
-  // 如果没有任何图片，使用默认图片
-  if (images.length === 0) {
-    images.push('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=product%20detail%20placeholder%20image&image_size=landscape_16_9')
-  }
-  return images
+  return getProductGallery(product.value)
 })
 
 const currentPrice = computed(() => {

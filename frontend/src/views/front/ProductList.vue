@@ -75,11 +75,11 @@
             <div class="filter-sort">
               <span class="sort-label">排序：</span>
               <el-radio-group v-model="sort" @change="handleSortChange">
-                <el-radio-button value="">综合</el-radio-button>
-                <el-radio-button value="sales">销量</el-radio-button>
-                <el-radio-button value="price-asc">价格↑</el-radio-button>
-                <el-radio-button value="price-desc">价格↓</el-radio-button>
-                <el-radio-button value="new">新品</el-radio-button>
+                <el-radio-button label="">综合</el-radio-button>
+                <el-radio-button label="sales">销量</el-radio-button>
+                <el-radio-button label="price-asc">价格↑</el-radio-button>
+                <el-radio-button label="price-desc">价格↓</el-radio-button>
+                <el-radio-button label="new">新品</el-radio-button>
               </el-radio-group>
             </div>
             <div class="filter-info">
@@ -97,7 +97,7 @@
               <div class="product-tag new" v-if="product.isNew">新品</div>
               <div class="product-tag hot" v-if="product.isHot">热卖</div>
               <div class="product-image">
-                <img :src="product.mainImage || defaultProductImage" :alt="product.name" @error="e => e.target.src = defaultProductImage" />
+                <img :src="getProductImage(product)" :alt="product.name" @error="e => e.target.src = buildAiProductImage(product.name)" />
               </div>
               <div class="product-info">
                 <h3 class="product-name" v-html="highlightKeyword(product.name)"></h3>
@@ -145,10 +145,10 @@ import { getCategoryList } from '../../api/category'
 import { useCartStore } from '../../store/modules/cart'
 import { ElMessage } from 'element-plus'
 import { Goods, ArrowRight, PriceTag, ShoppingCart } from '@element-plus/icons-vue'
+import { buildAiProductImage, getProductImage } from '../../utils/productImage'
 
 const router = useRouter()
 
-const defaultProductImage = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=product%20placeholder%20image&image_size=square'
 const route = useRoute()
 const cartStore = useCartStore()
 
@@ -196,8 +196,8 @@ const loadProducts = async () => {
       categoryId: categoryId.value || undefined,
       keyword: keyword.value || undefined,
       sort: sort.value || undefined,
-      priceMin: priceMin.value,
-      priceMax: priceMax.value
+      minPrice: priceMin.value ?? undefined,
+      maxPrice: priceMax.value ?? undefined
     }
     const res = await getProductList(params)
     products.value = res.list || []
@@ -261,9 +261,9 @@ const handleAddCart = async (product) => {
 }
 
 watch(() => route.query, (query) => {
-  if (query.categoryId) categoryId.value = query.categoryId
-  if (query.keyword) keyword.value = query.keyword
-  if (query.sort) sort.value = query.sort
+  categoryId.value = query.categoryId || ''
+  keyword.value = query.keyword || ''
+  sort.value = query.sort || ''
   page.value = 1
   loadProducts()
 }, { immediate: true })

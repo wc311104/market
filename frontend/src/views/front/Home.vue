@@ -91,7 +91,7 @@
           >
             <div class="product-tag" v-if="product.tag">{{ product.tag }}</div>
             <div class="product-image">
-              <img :src="product.mainImage || defaultProductImage" :alt="product.name" @error="e => e.target.src = defaultProductImage" />
+              <img :src="getProductImage(product)" :alt="product.name" @error="e => e.target.src = buildAiProductImage(product.name)" />
               <div class="product-hover">
                 <el-button type="primary" size="small" @click.stop="handleAddCart(product)">
                   <el-icon><ShoppingCart /></el-icon>
@@ -133,7 +133,7 @@
           >
             <div class="product-tag new">新品</div>
             <div class="product-image">
-              <img :src="product.mainImage || defaultProductImage" :alt="product.name" @error="e => e.target.src = defaultProductImage" />
+              <img :src="getProductImage(product)" :alt="product.name" @error="e => e.target.src = buildAiProductImage(product.name)" />
               <div class="product-hover">
                 <el-button type="primary" size="small" @click.stop="handleAddCart(product)">
                   <el-icon><ShoppingCart /></el-icon>
@@ -185,6 +185,7 @@ import { addFavorite as addFavoriteApi, deleteFavorite as deleteFavoriteApi, che
 import { useCartStore } from '../../store/modules/cart'
 import { useUserStore } from '../../store/modules/user'
 import { ElMessage } from 'element-plus'
+import { buildAiProductImage, getProductImage } from '../../utils/productImage'
 import { 
   Menu, Goods, ArrowRight, TrendCharts, Star, ShoppingCart,
   Phone, Monitor, ShoppingBag, Brush, Food, HomeFilled, Reading,
@@ -193,8 +194,6 @@ import {
 
 const router = useRouter()
 const cartStore = useCartStore()
-
-const defaultProductImage = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=product%20placeholder%20shopping%20ecommerce%20default%20image&image_size=square'
 
 const categories = ref([])
 const hotProducts = ref([])
@@ -205,36 +204,36 @@ const activeSideCategory = ref(null)
 
 const banners = [
   {
-    title: '夏日狂欢季',
-    subtitle: '全场满199减50，限时抢购！',
-    btnText: '立即抢购',
-    bg: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=summer%20sale%20shopping%20promotion%20banner%20with%20colorful%20products&image_size=landscape_16_9',
+    title: '未来好物实验室',
+    subtitle: '科技数码、智慧生活与精选新品一站式升级',
+    btnText: '探索热卖',
+    bg: 'linear-gradient(135deg, #0f172a 0%, #0f766e 55%, #ef6f4e 100%)',
+    image: 'https://assets.mixkit.co/videos/31590/31590-thumb-720-0.jpg',
     link: '/products?sort=hot'
   },
   {
     title: '新品首发',
     subtitle: '科技新品，抢先体验，享专属优惠',
     btnText: '查看新品',
-    bg: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=new%20technology%20products%20launch%20banner%20with%20smartphone%20and%20laptop&image_size=landscape_16_9',
+    bg: 'linear-gradient(135deg, #123233 0%, #0f766e 62%, #18a999 100%)',
+    image: 'https://assets.mixkit.co/videos/31534/31534-thumb-720-0.jpg',
     link: '/products?sort=new'
   },
   {
-    title: '品质生活',
-    subtitle: '精选好物，品质保障，每满300减30',
+    title: '自然灵感生活馆',
+    subtitle: '把清爽、舒适和实用感带回每一天',
     btnText: '去看看',
-    bg: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=quality%20home%20lifestyle%20products%20banner%20with%20modern%20furniture&image_size=landscape_16_9',
+    bg: 'linear-gradient(135deg, #164e3f 0%, #7f9f68 100%)',
+    image: 'https://assets.mixkit.co/videos/32977/32977-thumb-720-0.jpg',
     link: '/products'
   },
   {
     title: 'AI智能推荐',
     subtitle: '基于AI算法，为您推荐最合适的商品',
     btnText: '体验AI推荐',
-    bg: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AI%20artificial%20intelligence%20shopping%20recommendation%20banner%20with%20robot%20and%20products&image_size=landscape_16_9',
-    link: '/ai-assistant'
+    bg: 'linear-gradient(135deg, #1f2937 0%, #d79b2b 100%)',
+    image: 'https://assets.mixkit.co/videos/14154/14154-thumb-720-0.jpg',
+    link: '/ai'
   }
 ]
 
