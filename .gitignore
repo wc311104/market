@@ -1,0 +1,72 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Runtime logs
+*.log
+*-dev.log
+*-dev.err.log
+logs/
+backend/logs/
+
+# Java / Spring Boot build outputs
+backend/target/
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node dependencies and Vite build outputs
+node_modules/
+frontend/node_modules/
+merchant/node_modules/
+frontend/dist/
+merchant/dist/
+dist/
+.vite/
+frontend/.vite/
+merchant/.vite/
+merchant/.npm-cache/
+*.timestamp-*.mjs
+
+# Environment and local secret files
+.env
+.env.*
+!.env.example
+backend/src/main/resources/application.yml
+backend/src/main/resources/application.yaml
+!backend/src/main/resources/application.example.yml
+application-local.yml
+application-local.yaml
+application-dev-local.yml
+application-prod-local.yml
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Uploads and generated user files
+uploads/
+upload/
+tmp/
+temp/
+
+# Archives and database dumps generated during local work
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.dump
+
+# Keep lockfiles tracked, they make installs reproducible.
+!package-lock.json
+!frontend/package-lock.json
+!merchant/package-lock.json
